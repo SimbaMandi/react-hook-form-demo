@@ -1,75 +1,35 @@
-# React + TypeScript + Vite
+# React Hook Form Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A registration form built with React and TypeScript.
 
-Currently, two official plugins are available:
+## Features
+- Form handling with React Hook Form
+- Validation with Zod
+- Submitted profile shared with Zustand (no passwords stored)
+- Styling with Tailwind CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Run locally
+```bash
+git clone https://github.com/SimbaMandi/react-hook-form-demo.git
+cd react-hook-form-demo
+npm install
+npm run dev
 ```
+## Challenges and what I learned
+- **Project location:** I first ran commands in the wrong folder and ended up
+  with a nested project. I now check my folder before running commands.
+- **Git remote:** I ran the repository address without `git remote add origin`.
+  I now verify the connection with `git remote -v`.
+- **First push of a branch:** `git push` failed because the branch had no
+  upstream. `git push -u origin <branch>` fixed it.
+- **Folder vs file:** I created `store` as a file instead of a folder, so the
+  import path did not match. I moved the store into `src/store`.
+- **Connecting the form:** Writing a schema was not enough. The inputs also
+  needed `register`, and the form needed `handleSubmit`.
+  
+## Security notes
+This is a frontend-only learning project. A real application would need
+server-side validation, password hashing and authentication.
+Please test with made-up data.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+`SimbaMandi`
