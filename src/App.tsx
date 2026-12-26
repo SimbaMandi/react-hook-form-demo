@@ -34,35 +34,45 @@ const schema: ZodType<FormData, FormData> = z.object({
 });
 
 function App() {
-  const { register } = useForm<FormData>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) });
+
+  const submitData = (data: FormData) => {
+    console.log("It worked for:", data.firstName);
+  };
 
   return (
-    <form className="max-w-sm mx-auto mt-10 p-6 rounded-xl shadow-lg bg-white">
+    <form onSubmit={handleSubmit(submitData)} className="max-w-sm mx-auto mt-10 p-6 rounded-xl shadow-lg bg-white">
       <h1 className="text-2xl font-bold mb-4">Register</h1>
       <label className="flex flex-col">
         <span>First Name: </span>
         <input type="text" className="border py-1 px-2" {...register("firstName")} />
       </label>
+      {errors.firstName && <p className="text-red-700">{errors.firstName.message}</p>}
       <label className="flex flex-col">
         <span>Last Name: </span>
         <input type="text" className="border py-1 px-2" {...register("lastName")} />
       </label>
+      {errors.lastName && <p className="text-red-700">{errors.lastName.message}</p>}
       <label className="flex flex-col">
         <span>Email: </span>
         <input type="email" className="border py-1 px-2" {...register("email")} />
       </label>
+      {errors.email && <p className="text-red-700">{errors.email.message}</p>}
       <label className="flex flex-col">
         <span>Age: </span>
         <input type="number" className="border py-1 px-2" {...register("age", { valueAsNumber: true })} />
       </label>
+      {errors.age && <p className="text-red-700">{errors.age.message}</p>}
       <label className="flex flex-col">
         <span>Password: </span>
         <input type="password" className="border py-1 px-2" {...register("password")} />
       </label>
+      {errors.password && <p className="text-red-700">{errors.password.message}</p>}
       <label className="flex flex-col">
         <span>Confirm Password: </span>
         <input type="password" className="border py-1 px-2" {...register("confirmPassword")} />
       </label>
+      {errors.confirmPassword && <p className="text-red-700">{errors.confirmPassword.message}</p>}
       <input type="submit" className="border py-1 px-2 mt-3 w-full" />
     </form>
   );
